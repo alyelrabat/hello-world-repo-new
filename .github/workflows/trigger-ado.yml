@@ -1,0 +1,19 @@
+name: Trigger Azure DevOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  trigger-ado:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Azure DevOps pipeline
+        run: |
+          curl -u ":${{ secrets.ADO_PAT }}" \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -d '{"resources":{"repositories":{"self":{"refName":"refs/heads/main"}}}}' \
+            "https://dev.azure.com/weekendwarriors030/test-ado-on-gh/_apis/pipelines/44/runs?api-version=7.1"
