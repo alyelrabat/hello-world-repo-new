@@ -1,0 +1,18 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: |
+    echo "Building Hello World application"
+    mkdir -p $(Build.ArtifactStagingDirectory)/website
+    cp index.html $(Build.ArtifactStagingDirectory)/website/
+  displayName: 'Prepare Hello World website'
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/website'
+    ArtifactName: 'hello-world'
+    publishLocation: 'Container'
+  displayName: 'Publish website artifact'
